@@ -87,12 +87,12 @@ def main():
     parser.add_argument('--nDataLoaderThread', type=int, default=4,  help='Number of loader threads')
     # Data path
     parser.add_argument('--dataPathAVA',  type=str, default="AVADataPath", help='Save path of AVA dataset')
-    parser.add_argument('--savePath',     type=str, default="weight/best.model")
+    parser.add_argument('--savePath',     type=str, default="exps/exp1", help='Directory for checkpoints, scores and evaluation outputs')
     # Data selection
     parser.add_argument('--evalDataType', type=str, default="val", help='Only for AVA, to choose the dataset for evaluation, val or test')
     # Disentangle
-    parser.add_argument('--disentWeight', type=float, default=0.1, help='Weight for disentanglement loss')
-    parser.add_argument('--beta',         type=float, default=0.5, help='Weight for irrelevant-audio MI loss')
+    parser.add_argument('--disentWeight', type=float, default=0.01, help='Weight for disentanglement loss')
+    parser.add_argument('--beta',         type=float, default=1.0, help='Weight for irrelevant-audio MI loss')
     parser.add_argument('--gamma',        type=float, default=0.1, help='Weight for relevant-irrelevant MI loss')
     parser.add_argument('--visualize_disentangle', dest='visualize_disentangle', action='store_true', help='Visualize disentangled features')
     # wandb
@@ -174,9 +174,14 @@ def main():
             for batch in self.loader:
                 if self.patch_masker is not None and len(batch) >= 2:
                     audioFeature, visualFeature, *rest = batch
-                    # Visual feature patch masking
-                    if isinstance(visualFeature, torch.Tensor) and visualFeature.requires_grad:
-                        visualFeature = self.patch_masker(visualFeature)
+                    # Visual feature patch masking.
+                    # The loader yields [1, B, T, H, W]; mask each clip [B, T, H, W] so that
+                    # the same spatial patches are hidden across all frames of a clip.
+                    if isinstance(visualFeature, torch.Tensor):
+                        if visualFeature.dim() == 5:
+                            visualFeature = self.patch_masker(visualFeature[0]).unsqueeze(0)
+                        else:
+                            visualFeature = self.patch_masker(visualFeature)
                     yield (audioFeature, visualFeature, *rest)
                 else:
                     yield batch

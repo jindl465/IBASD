@@ -15,7 +15,8 @@ class ASD(nn.Module):
         self.model = ASD_Model().cuda()
         self.lossAV = lossAV().cuda()
         self.lossV = lossV().cuda()
-        self.disentanglement_loss = DisentanglementLoss().cuda()
+        self.disentanglement_loss = DisentanglementLoss(
+            beta=kwargs.get('beta', 1.0), gamma=kwargs.get('gamma', 0.1)).cuda()
         self.optim = torch.optim.AdamW(self.parameters(), lr=lr, weight_decay=0.01)
         self.scheduler = torch.optim.lr_scheduler.StepLR(self.optim, step_size=1, gamma=lrDecay)
         print(time.strftime("%m-%d %H:%M:%S") + " Model parameter count = %.2f M" %
@@ -54,7 +55,7 @@ class ASD(nn.Module):
                 visualEmbed_rel, visualEmbed_irrel, audioEmbed)
 
             # Total loss (including disentanglement)
-            disentWeight = getattr(kwargs, 'disentWeight', 0.01)
+            disentWeight = kwargs.get('disentWeight', 0.01)
             nloss = nlossAV + 0.5 * nlossV + disentWeight * ndisent
 
             # Accumulate losses and metrics
