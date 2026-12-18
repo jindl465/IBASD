@@ -2,17 +2,25 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-2612.26002-b31b1b.svg)](https://arxiv.org/abs/2612.26002)
 [![Conference](https://img.shields.io/badge/AAAI-2027-blue.svg)](https://arxiv.org/abs/2612.26002)
-<!-- TODO: add the demo page badge once it is live
-[![Project Page](https://img.shields.io/badge/Project-Page-green.svg)](DEMO_PAGE_URL)
--->
+[![Project Page](https://img.shields.io/badge/Project-Page-green.svg)](https://jindl465.github.io/IBASD/)
 
 Official PyTorch implementation of **"Structured Cross-Modal Bottleneck for Robust Active Speaker Detection"** (AAAI 2027).
 
-**Jisoo Park, Jin Hong, Junseok Kwon**
+**Jisoo Park\*, Jin Hong\*, Junseok Kwon†**
 
-[[Paper]](https://arxiv.org/abs/2612.26002) [[Demo page]](#demo-page) (coming soon)
+Department of Artificial Intelligence, Chung-Ang University
+
+<sub>\* Equal contribution &nbsp; † Corresponding author</sub>
+
+[[Paper]](https://arxiv.org/abs/2612.26002) [[Demo page]](https://jindl465.github.io/IBASD/)
 
 ## Overview
+
+<p align="center">
+  <img src="assets/motivation.png" width="100%" alt="Motivation: attention maps under lip occlusion, t-SNE of speaker-relevant and speaker-irrelevant features, and mAP under occlusion for six methods">
+</p>
+
+**Motivation.** (a) Conventional ASD models rely on lip-region shortcuts and fail under lip occlusion, whereas our model maintains attention to meaningful facial regions. (b) Our structured cross-modal Information Bottleneck separates speaker-relevant and speaker-irrelevant information through complementary mutual information constraints. (c) The resulting representations improve robustness to both lip-specific and random occlusions.
 
 Active speaker detection (ASD) decides, for each visible face in a video, whether that person is speaking. Existing models lean heavily on lip motion, a shortcut that breaks down when the mouth is occluded, blurred, or seen from the side.
 
@@ -27,7 +35,11 @@ Instead of adding input modalities or a larger model, this work restructures the
 
 The method needs no extra supervision and no extra input modality. It is evaluated on AVA-ActiveSpeaker, Columbia, Talkies and WASD, and under occlusion and real-world corruption settings. See the paper for the full results.
 
-<!-- TODO: add the framework figure, e.g. <p align="center"><img src="assets/framework.png" width="90%"></p> -->
+<p align="center">
+  <img src="assets/overview.png" width="100%" alt="Overview of the method: masked face, disentangled visual encoder, relevant and irrelevant projectors, three mutual information terms, audio-visual fusion and Bi-GRU classifier">
+</p>
+
+**Overview of the method.** The visual encoder extracts `f_base` from randomly masked inputs, which is projected into `z_rel` and `z_irr`. The IB objective aligns `z_rel` with the audio embedding while suppressing speaker-irrelevant information. Dashed paths are training-only regularization of `f_base` through the projectors. Only `f_base` and the audio embedding are fused for ASD prediction.
 
 ## Qualitative results
 
@@ -66,7 +78,8 @@ TalkNet (top left), Light-ASD (top right), LoCoNet (bottom left) and ours (botto
 │   ├── Model.py             # Full ASD model
 │   ├── Encoder.py           # Audio encoder and disentangled visual encoder
 │   └── Classifier.py        # Bidirectional GRU temporal backend
-├── assets/                  # Demo GIFs and videos used in this README
+├── index.html               # Demo page (GitHub Pages)
+├── assets/                  # Demo GIFs and videos used in this README and the demo page
 └── utils/
     ├── tools.py                              # AVA download and preprocessing
     ├── occlude_lips.py                       # Landmark-based lip occlusion for robustness tests
@@ -193,7 +206,7 @@ Pretrained weights will be released soon.
 
 ## Demo page
 
-A demo page with qualitative results is in preparation. The link will be added here.
+The demo page, with the qualitative results as videos with audio, is at <https://jindl465.github.io/IBASD/>. Its source is [`index.html`](index.html) in this repository, served with GitHub Pages.
 
 ## Citation
 
