@@ -8,7 +8,7 @@
 
 Official PyTorch implementation of **"Structured Cross-Modal Bottleneck for Robust Active Speaker Detection"** (AAAI 2027).
 
-**Jisoo Park, Jin Hong, Junseok Kwon**
+**Jisoo Park*, Jin Hong*, Junseok Kwon**
 
 [[Paper]](https://arxiv.org/abs/2612.26002) [[Demo page]](#demo-page) (coming soon)
 
