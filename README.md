@@ -9,7 +9,6 @@ Official PyTorch implementation of **"Structured Cross-Modal Bottleneck for Robu
 
 **Jisoo Park\*, Jin Hong\*, Junseok Kwon†**
 
-
 Department of Artificial Intelligence, Chung-Ang University
 
 <sub>\* Equal contribution &nbsp; † Corresponding author</sub>
