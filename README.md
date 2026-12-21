@@ -13,7 +13,7 @@ Department of Artificial Intelligence, Chung-Ang University
 
 <sub>\* Equal contribution &nbsp; † Corresponding author</sub>
 
-[[Paper]](https://arxiv.org/abs/2612.26002) [[Demo page]](https://jindl465.github.io/IBASD/)
+[[Paper]](https://arxiv.org/abs/2612.26002) [[Demo page]](https://jindl465.github.io/website/IBASD/)
 
 ## Overview
 
