@@ -2,7 +2,7 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-2612.26002-b31b1b.svg)](https://arxiv.org/abs/2612.26002)
 [![Conference](https://img.shields.io/badge/AAAI-2027-blue.svg)](https://arxiv.org/abs/2612.26002)
-[![Project Page](https://img.shields.io/badge/Project-Page-green.svg)](https://jindl465.github.io/IBASD/)
+[![Project Page](https://img.shields.io/badge/Project-Page-green.svg)](https://jindl465.github.io/website/IBASD/)
 
 Official PyTorch implementation of **"Structured Cross-Modal Bottleneck for Robust Active Speaker Detection"** (AAAI 2027).
 
