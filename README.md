@@ -1,10 +1,10 @@
 # Structured Cross-Modal Bottleneck for Robust Active Speaker Detection
 
 [![arXiv](https://img.shields.io/badge/arXiv-2612.26002-b31b1b.svg)](https://arxiv.org/abs/2612.26002)
-[![Conference](https://img.shields.io/badge/AAAI-2027-blue.svg)](https://arxiv.org/abs/2612.26002)
+[![Conference](https://img.shields.io/badge/AAAI-2027%20(Oral)-blue.svg)](https://arxiv.org/abs/2612.26002)
 [![Project Page](https://img.shields.io/badge/Project-Page-green.svg)](https://jindl465.github.io/website/IBASD/)
 
-Official PyTorch implementation of **"Structured Cross-Modal Bottleneck for Robust Active Speaker Detection"** (AAAI 2027).
+Official PyTorch implementation of **"Structured Cross-Modal Bottleneck for Robust Active Speaker Detection"** (AAAI 2027, **Oral**).
 
 
 **Jisoo Park\*, Jin Hong\*, Junseok Kwon†**
@@ -207,7 +207,7 @@ Pretrained weights will be released soon.
 
 ## Demo page
 
-The demo page, with the qualitative results as videos with audio, is at <https://jindl465.github.io/IBASD/>. Its source is [`index.html`](index.html) in this repository, served with GitHub Pages.
+The demo page, with the qualitative results as videos with audio, is at <https://jindl465.github.io/website/IBASD/>. Its source is [`index.html`](index.html) in this repository, served with GitHub Pages.
 
 ## Citation
 
